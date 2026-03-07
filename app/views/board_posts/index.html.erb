@@ -1,0 +1,63 @@
+<div class="max-w-4xl mx-auto" data-controller="modal">
+  <div class="flex justify-between items-center mb-6">
+    <div class="flex items-center gap-3">
+      <h1 class="text-2xl font-bold text-gray-900 dark:text-white">게시판</h1>
+      <button type="button" data-action="click->modal#open" class="p-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition" aria-label="검색">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+      </button>
+    </div>
+    <%= link_to "글쓰기", new_board_post_path, class: "px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition" %>
+  </div>
+
+  <div class="space-y-4 mb-8">
+    <% @board_posts.each do |post| %>
+      <div class="border border-gray-200 dark:border-gray-600 rounded-lg p-4 hover:bg-gray-50 dark:hover:bg-gray-800 transition">
+        <%= link_to post, class: "block" do %>
+          <h2 class="text-lg font-semibold text-gray-900 dark:text-white"><%= post.title %></h2>
+          <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+            <%= post.author_name.presence || "익명" %> · <%= l(post.created_at, format: :short) %>
+          </p>
+          <p class="text-gray-600 dark:text-gray-300 mt-2"><%= truncate(post.content, length: 100) %></p>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+
+  <% if @board_posts.empty? %>
+    <p class="text-center text-gray-500 dark:text-gray-400 py-12 mb-8">
+      <%= params[:q].present? ? "검색 결과가 없습니다." : "아직 게시글이 없습니다." %>
+    </p>
+  <% end %>
+
+  <div data-modal-target="container" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div data-modal-target="overlay" data-action="click->modal#closeOnOverlayClick" class="absolute inset-0 bg-black/50"></div>
+    <div data-modal-target="dialog" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" class="relative z-10 w-full max-w-sm rounded-xl bg-white dark:bg-gray-800 shadow-xl border border-gray-200 dark:border-gray-600 overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-600">
+        <h2 id="search-modal-title" class="text-lg font-semibold text-gray-900 dark:text-white">검색</h2>
+        <button type="button" data-action="click->modal#close" class="p-2 rounded-full text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 transition" aria-label="닫기">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <%= form_with url: board_posts_path, method: :get, class: "p-6 space-y-4" do |f| %>
+        <div>
+          <%= label_tag :search_in, "검색 대상", class: "block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" %>
+          <%= select_tag :search_in, options_for_select([["제목", "title"], ["제목+내용", "title_content"], ["내용", "content"], ["글쓴이", "author_name"]], params[:search_in] || "title"), class: "w-full h-11 border border-gray-300 dark:border-gray-600 rounded-lg px-4 py-2.5 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition" %>
+        </div>
+        <div>
+          <%= label_tag :q, "검색어", class: "block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" %>
+          <%= text_field_tag :q, params[:q], placeholder: "검색", class: "w-full h-11 border border-gray-300 dark:border-gray-600 rounded-lg px-4 py-2.5 bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition" %>
+        </div>
+        <div class="flex justify-end gap-3 pt-2">
+          <button type="button" data-action="click->modal#close" class="h-11 px-5 inline-flex items-center justify-center border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition text-gray-700 dark:text-gray-300 font-medium">
+            취소
+          </button>
+          <%= submit_tag "검색", class: "h-11 px-5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition cursor-pointer font-medium" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

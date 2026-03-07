@@ -1,0 +1,45 @@
+<div class="max-w-4xl mx-auto" data-controller="video-modal">
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-2xl font-bold text-gray-900 dark:text-white">유튜브</h1>
+    <%= link_to "영상 추가", new_youtube_video_path, class: "px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition" %>
+  </div>
+
+  <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+    <% @youtube_videos.each do |video| %>
+      <div class="border border-gray-200 dark:border-gray-600 rounded-lg overflow-hidden bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 transition group">
+        <button type="button" data-action="click->video-modal#openWithVideo" data-video-id="<%= video.video_id %>" class="w-full text-left block">
+          <div class="aspect-video bg-gray-200 dark:bg-gray-600 relative">
+            <img src="<%= video.thumbnail_url %>" alt="<%= video.title.presence || video.video_id %>" class="w-full h-full object-cover" onerror="this.src='<%= video.thumbnail_fallback_url %>'">
+          </div>
+          <% if video.title.present? %>
+            <p class="p-2 text-sm font-medium text-gray-900 dark:text-white line-clamp-2"><%= video.title %></p>
+          <% end %>
+        </button>
+        <div class="px-2 pb-2 flex gap-2">
+          <%= link_to "수정", edit_youtube_video_path(video), class: "text-sm text-blue-600 dark:text-blue-400 hover:underline" %>
+          <%= link_to "삭제", youtube_video_path(video), data: { turbo_method: :delete, turbo_confirm: "정말 삭제하시겠습니까?" }, class: "text-sm text-red-600 dark:text-red-400 hover:underline" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <% if @youtube_videos.empty? %>
+    <p class="text-center text-gray-500 dark:text-gray-400 py-12">
+      등록된 영상이 없습니다.
+    </p>
+  <% end %>
+
+  <div data-video-modal-target="container" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div data-video-modal-target="overlay" data-action="click->video-modal#closeOnOverlayClick" class="absolute inset-0 bg-black/70"></div>
+    <div data-video-modal-target="dialog" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="youtube-modal-title" class="relative z-10 w-full max-w-4xl aspect-video rounded-xl overflow-hidden bg-black shadow-xl">
+      <div class="absolute top-2 right-2 z-20">
+        <button type="button" data-action="click->video-modal#close" class="p-2 rounded-full bg-black/50 text-white hover:bg-black/70 transition" aria-label="닫기">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <iframe data-video-modal-target="iframe" class="w-full h-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+  </div>
+</div>

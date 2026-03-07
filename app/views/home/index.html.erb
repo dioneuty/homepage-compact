@@ -1,0 +1,46 @@
+<div class="max-w-3xl mx-auto">
+  <section class="text-center py-12">
+    <h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">Home Compact</h1>
+    <p class="text-lg text-gray-600 dark:text-gray-400">간단하고 가벼운 게시판·블로그 서비스입니다.</p>
+  </section>
+
+  <section class="py-8 border-t border-gray-200 dark:border-gray-700">
+    <h2 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">서비스 소개</h2>
+    <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
+      Home Compact는 누구나 자유롭게 글을 작성하고 공유할 수 있는 공간입니다.
+      게시판에서는 다양한 주제로 소통하고, 블로그에서는 생각과 경험을 기록해 보세요.
+    </p>
+    <ul class="space-y-2 text-gray-600 dark:text-gray-400">
+      <li class="flex items-start gap-2">
+        <span class="text-blue-600 dark:text-blue-400 font-medium">·</span>
+        <span>익명으로 글 작성 및 댓글 가능</span>
+      </li>
+      <li class="flex items-start gap-2">
+        <span class="text-green-600 dark:text-green-400 font-medium">·</span>
+        <span>제목, 내용, 글쓴이 검색 지원</span>
+      </li>
+      <li class="flex items-start gap-2">
+        <span class="text-gray-500 font-medium">·</span>
+        <span>다크/라이트 모드 제공</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="py-8 border-t border-gray-200 dark:border-gray-700">
+    <h2 class="text-xl font-semibold text-gray-900 dark:text-white mb-6">바로가기</h2>
+    <div class="flex flex-wrap gap-4">
+      <%= link_to board_posts_path, class: "flex-1 min-w-[200px] p-6 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 hover:bg-blue-50 dark:hover:bg-gray-700 transition text-center" do %>
+        <h3 class="text-lg font-semibold text-blue-600 dark:text-blue-400 mb-2">게시판</h3>
+        <p class="text-sm text-gray-600 dark:text-gray-400">다양한 주제로 소통해 보세요.</p>
+      <% end %>
+      <%= link_to blog_posts_path, class: "flex-1 min-w-[200px] p-6 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 hover:bg-green-50 dark:hover:bg-gray-700 transition text-center" do %>
+        <h3 class="text-lg font-semibold text-green-600 dark:text-green-400 mb-2">블로그</h3>
+        <p class="text-sm text-gray-600 dark:text-gray-400">생각과 경험을 기록해 보세요.</p>
+      <% end %>
+      <%= link_to youtube_videos_path, class: "flex-1 min-w-[200px] p-6 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 hover:bg-red-50 dark:hover:bg-gray-700 transition text-center" do %>
+        <h3 class="text-lg font-semibold text-red-600 dark:text-red-400 mb-2">유튜브</h3>
+        <p class="text-sm text-gray-600 dark:text-gray-400">영상 모음을 확인해 보세요.</p>
+      <% end %>
+    </div>
+  </section>
+</div>

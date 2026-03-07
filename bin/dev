@@ -1,0 +1,39 @@
+#!/usr/bin/env ruby
+
+# Cross-platform dev server (Windows + Unix). Run with: ruby bin/dev
+
+ENV["PORT"] ||= "3000"
+ENV["RUBY_DEBUG_OPEN"] = "true"
+ENV["RUBY_DEBUG_LAZY"] = "true"
+
+require "bundler/setup"
+
+# Use foreman on Unix; on Windows foreman may fail to run bin/rails, so try direct spawn
+if Gem::Specification.find_all_by_name("foreman").any? && !Gem.win_platform?
+  exec("bundle", "exec", "foreman", "start", "-f", "Procfile.dev", *ARGV)
+end
+
+# Fallback: run rails server and tailwind watch (works on Windows)
+rails = File.join(__dir__, "rails")
+cmd_web = [Gem.ruby, rails, "server"]
+cmd_css = [Gem.ruby, rails, "tailwindcss:watch"]
+
+puts "Starting Rails server and Tailwind watch..."
+puts "Web: http://localhost:#{ENV['PORT']}"
+puts "Stop with Ctrl+C"
+puts ""
+
+pid_web = spawn(ENV.to_h, *cmd_web, in: $stdin, out: $stdout, err: $stderr)
+pid_css = spawn(ENV.to_h, *cmd_css, in: $stdin, out: $stdout, err: $stderr)
+
+trap("INT") { Process.kill("INT", pid_web); Process.kill("INT", pid_css); exit }
+trap("TERM") { Process.kill("TERM", pid_web); Process.kill("TERM", pid_css); exit }
+
+# Wait for either process to exit, then kill the other
+begin
+  pid = Process.wait
+  other = (pid == pid_web ? pid_css : pid_web)
+  Process.kill("TERM", other) rescue nil
+  Process.wait(other) rescue nil
+rescue Errno::ECHILD
+end
