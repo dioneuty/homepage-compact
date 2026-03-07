@@ -22,4 +22,9 @@ ruby bin/dev
 - 라우트: config/routes.rb
 - 레이아웃: app/views/layouts/application.html.erb
 - 홈: app/views/home/index.html.erb
-- Stimulus: app/javascript/controllers/
+- Stimulus: app/javascript/controllers/ (modal, theme, video_modal)
+
+## 유튜브 관련
+- 모델: app/models/youtube_video.rb (extract_video_id, fetch_title_from_youtube, invalid_on_youtube?)
+- 뷰: app/views/youtube_videos/
+- Net::HTTP, JSON로 oEmbed API 호출

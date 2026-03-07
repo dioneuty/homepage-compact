@@ -1,7 +1,11 @@
 <div class="max-w-4xl mx-auto" data-controller="video-modal">
   <div class="flex justify-between items-center mb-6">
     <h1 class="text-2xl font-bold text-gray-900 dark:text-white">유튜브</h1>
-    <%= link_to "영상 추가", new_youtube_video_path, class: "px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition" %>
+    <div class="flex gap-2 flex-wrap">
+      <%= link_to "영상 추가", new_youtube_video_path, class: "px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition" %>
+      <%= link_to "대량 등록", bulk_new_youtube_videos_path, class: "px-4 py-2 border border-red-600 text-red-600 dark:border-red-400 dark:text-red-400 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 transition" %>
+      <%= button_to "유효하지 않은 영상 삭제", cleanup_invalid_youtube_videos_path, method: :post, data: { turbo_confirm: "YouTube에서 삭제되거나 비공개된 영상을 찾아 삭제합니다. 계속할까요?" }, class: "px-4 py-2 border border-gray-400 text-gray-600 dark:border-gray-500 dark:text-gray-400 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition" %>
+    </div>
   </div>
 
   <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
@@ -11,9 +15,7 @@
           <div class="aspect-video bg-gray-200 dark:bg-gray-600 relative">
             <img src="<%= video.thumbnail_url %>" alt="<%= video.title.presence || video.video_id %>" class="w-full h-full object-cover" onerror="this.src='<%= video.thumbnail_fallback_url %>'">
           </div>
-          <% if video.title.present? %>
-            <p class="p-2 text-sm font-medium text-gray-900 dark:text-white line-clamp-2"><%= video.title %></p>
-          <% end %>
+          <p class="p-2 text-sm font-medium text-gray-900 dark:text-white line-clamp-2 min-h-[2.5rem]"><%= video.title.presence || video.video_id %></p>
         </button>
         <div class="px-2 pb-2 flex gap-2">
           <%= link_to "수정", edit_youtube_video_path(video), class: "text-sm text-blue-600 dark:text-blue-400 hover:underline" %>

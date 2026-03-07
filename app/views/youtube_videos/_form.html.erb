@@ -15,11 +15,6 @@
     <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">YouTube 영상 URL 또는 영상 ID(11자)를 입력하세요. 수정 시 비워두면 기존 영상이 유지됩니다.</p>
   </div>
 
-  <div>
-    <%= f.label :title, "제목 (선택)", class: "block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" %>
-    <%= f.text_field :title, class: "w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-700 text-gray-900 dark:text-white", placeholder: "표시용 제목" %>
-  </div>
-
   <div class="flex gap-2">
     <%= f.submit youtube_video.persisted? ? "수정" : "등록", class: "px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition cursor-pointer" %>
     <%= link_to "취소", youtube_videos_path, class: "px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition text-gray-700 dark:text-gray-300" %>

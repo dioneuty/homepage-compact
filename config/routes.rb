@@ -19,5 +19,11 @@ Rails.application.routes.draw do
     resources :blog_comments, only: [:create]
   end
 
-  resources :youtube_videos, except: :show
+  resources :youtube_videos, except: :show do
+    collection do
+      get :bulk_new
+      post :bulk_create
+      post :cleanup_invalid
+    end
+  end
 end

@@ -32,7 +32,7 @@ class YoutubeVideoTest < ActiveSupport::TestCase
   end
 
   test "valid record" do
-    video = YoutubeVideo.new(video_id: "dQw4w9WgXcQ", title: "Test")
+    video = YoutubeVideo.new(video_id: "dQw4w9WgXcQ")
     assert video.valid?
   end
 end

@@ -1,5 +1,8 @@
 # frozen_string_literal: true
 
+require "net/http"
+require "json"
+
 class YoutubeVideo < ApplicationRecord
   attr_accessor :youtube_url
 
@@ -18,6 +21,30 @@ class YoutubeVideo < ApplicationRecord
       return stripped if stripped.match?(/\A[a-zA-Z0-9_-]{11}\z/)
       match = stripped.match(VIDEO_ID_REGEX)
       match ? match[1] : nil
+    end
+
+    def fetch_title_from_youtube(video_id)
+      return nil if video_id.blank?
+      uri = URI("https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=#{video_id}&format=json")
+      response = Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 5, read_timeout: 5) do |http|
+        http.get(uri.request_uri)
+      end
+      return nil unless response.is_a?(Net::HTTPSuccess)
+      data = JSON.parse(response.body)
+      data["title"].to_s.strip.presence
+    rescue StandardError
+      nil
+    end
+
+    def invalid_on_youtube?(video_id)
+      return false if video_id.blank?
+      uri = URI("https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=#{video_id}&format=json")
+      response = Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 5, read_timeout: 5) do |http|
+        http.get(uri.request_uri)
+      end
+      response.is_a?(Net::HTTPNotFound)
+    rescue StandardError
+      false
     end
   end
 

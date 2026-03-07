@@ -3,6 +3,11 @@
 class YoutubeVideosController < ApplicationController
   def index
     @youtube_videos = YoutubeVideo.order(created_at: :desc)
+    @youtube_videos.each do |video|
+      next if video.title.present?
+      title = YoutubeVideo.fetch_title_from_youtube(video.video_id)
+      video.update_column(:title, title) if title.present?
+    end
   end
 
   def new
@@ -11,7 +16,8 @@ class YoutubeVideosController < ApplicationController
 
   def create
     video_id = YoutubeVideo.extract_video_id(params[:youtube_video][:youtube_url])
-    @youtube_video = YoutubeVideo.new(video_id: video_id, title: youtube_video_params[:title])
+    title = YoutubeVideo.fetch_title_from_youtube(video_id) if video_id.present?
+    @youtube_video = YoutubeVideo.new(video_id: video_id, title: title)
 
     if video_id.blank?
       @youtube_video.errors.add(:youtube_url, "올바른 YouTube URL 또는 영상 ID를 입력해 주세요.")
@@ -40,9 +46,8 @@ class YoutubeVideosController < ApplicationController
         return
       end
       @youtube_video.video_id = video_id
+      @youtube_video.title = YoutubeVideo.fetch_title_from_youtube(video_id)
     end
-
-    @youtube_video.title = youtube_video_params[:title]
 
     if @youtube_video.save
       redirect_to youtube_videos_path, notice: "영상이 수정되었습니다."
@@ -57,9 +62,52 @@ class YoutubeVideosController < ApplicationController
     redirect_to youtube_videos_path, notice: "영상이 삭제되었습니다."
   end
 
+  def bulk_new
+  end
+
+  def bulk_create
+    raw_input = params[:youtube_video][:youtube_urls].to_s.strip
+    lines = raw_input.split(/[\n,]+/).map(&:strip).reject(&:blank?)
+
+    valid_extractions = lines.filter_map { |line| YoutubeVideo.extract_video_id(line) }
+    video_ids = valid_extractions.uniq
+    existing_ids = YoutubeVideo.where(video_id: video_ids).pluck(:video_id)
+    new_ids = video_ids - existing_ids
+
+    new_ids.each do |video_id|
+      title = YoutubeVideo.fetch_title_from_youtube(video_id)
+      YoutubeVideo.create!(video_id: video_id, title: title)
+    end
+
+    skipped_duplicates = valid_extractions.size - video_ids.size
+    skipped_existing = (video_ids & existing_ids).size
+    invalid_count = lines.size - valid_extractions.size
+
+    notices = []
+    notices << "#{new_ids.size}개 영상이 등록되었습니다." if new_ids.any?
+    notices << "이미 등록된 영상 #{skipped_existing}개는 건너뛰었습니다." if skipped_existing.positive?
+    notices << "중복 입력 #{skipped_duplicates}개는 제외했습니다." if skipped_duplicates.positive?
+    notices << "올바르지 않은 URL #{invalid_count}개는 무시했습니다." if invalid_count.positive?
+    notices << "등록할 수 있는 영상이 없습니다." if notices.empty?
+
+    redirect_to youtube_videos_path, notice: notices.join(" ")
+  end
+
+  def cleanup_invalid
+    deleted = 0
+    YoutubeVideo.find_each do |video|
+      if YoutubeVideo.invalid_on_youtube?(video.video_id)
+        video.destroy
+        deleted += 1
+      end
+    end
+    notice = deleted.positive? ? "유효하지 않은 영상 #{deleted}개를 삭제했습니다." : "삭제할 유효하지 않은 영상이 없습니다."
+    redirect_to youtube_videos_path, notice: notice
+  end
+
   private
 
   def youtube_video_params
-    params.require(:youtube_video).permit(:youtube_url, :title)
+    params.require(:youtube_video).permit(:youtube_url, :youtube_urls)
   end
 end

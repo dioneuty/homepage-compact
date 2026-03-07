@@ -2,14 +2,15 @@
 
 ## 아키텍처
 ```
-Home (소개 + 랜딩) → BoardPosts / BlogPosts
+Home (소개 + 랜딩) → BoardPosts / BlogPosts / YoutubeVideos
                         ↓
-                   Comments (nested)
+                   Comments (nested)     썸네일 그리드 → 모달 재생
 ```
 
 ## 모델 관계
 - BoardPost has_many BoardComment
 - BlogPost has_many BlogComment
+- YoutubeVideo: video_id, title (독립 모델)
 
 ## 컨트롤러 구조
 - HomeController: index
@@ -17,6 +18,13 @@ Home (소개 + 랜딩) → BoardPosts / BlogPosts
 - BoardCommentsController: create
 - BlogPostsController: index, show, new, create
 - BlogCommentsController: create
+- YoutubeVideosController: index, new, create, edit, update, destroy, bulk_new, bulk_create, cleanup_invalid
+
+## 유튜브
+- URL에서 video_id 추출: youtube.com/watch?v=, youtu.be/, embed/
+- YouTube oEmbed API: 제목 자동 수집 (fetch_title_from_youtube)
+- invalid_on_youtube?: 404 응답 시 true (삭제/비공개 영상)
+- Stimulus video_modal_controller: 썸네일 클릭 → iframe 재생
 
 ## 검색
 - GET /board_posts?q=검색어&search_in=title|content|author_name|title_content
