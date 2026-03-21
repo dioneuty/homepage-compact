@@ -2,15 +2,16 @@
 
 ## 아키텍처
 ```
-Home (소개 + 랜딩) → BoardPosts / BlogPosts / YoutubeVideos
+Home (소개 + 랜딩) → BoardPosts / BlogPosts / YoutubeVideos / GalleryPhotos
                         ↓
-                   Comments (nested)     썸네일 그리드 → 모달 재생
+                   Comments (nested)     썸네일 그리드 → 모달/상세
 ```
 
 ## 모델 관계
 - BoardPost has_many BoardComment
 - BlogPost has_many BlogComment
 - YoutubeVideo: video_id, title (독립 모델)
+- GalleryPhoto: has_one_attached :image (Active Storage)
 
 ## 컨트롤러 구조
 - HomeController: index
@@ -19,12 +20,26 @@ Home (소개 + 랜딩) → BoardPosts / BlogPosts / YoutubeVideos
 - BlogPostsController: index, show, new, create
 - BlogCommentsController: create
 - YoutubeVideosController: index, new, create, edit, update, destroy, bulk_new, bulk_create, cleanup_invalid
+- GalleryPhotosController: index, show, new, create, edit, update, destroy, bulk_new, bulk_create
+
+## 라우트 패턴
+- `resources :youtube_videos, except: :show` — 상세 URL 없음. `collection`: `bulk_new`, `bulk_create`, `cleanup_invalid`
+- `resources :gallery_photos` — REST 전부. `collection`: `bulk_new`, `bulk_create`
+- 헬스: `GET /up` (Rails health check)
 
 ## 유튜브
 - URL에서 video_id 추출: youtube.com/watch?v=, youtu.be/, embed/
 - YouTube oEmbed API: 제목 자동 수집 (fetch_title_from_youtube)
 - invalid_on_youtube?: 404 응답 시 true (삭제/비공개 영상)
+- 썸네일: DB에 이미지 바이트 없음. CDN URL만 사용 (`YoutubeVideo#thumbnail_url` maxres, `#thumbnail_url_hq` hqdefault, `#thumbnail_fallback_url` default)
+- 목록 이미지: `ApplicationHelper#youtube_thumbnail_image_tag` — `data-thumb-srcs`에 URL 파이프라인(구분자 `|||`), `onerror`로 다음 URL, `onload`에서 naturalWidth/Height ≤121×91이면 CDN 기본 플레이스홀더로 보고 다음 URL; 마지막은 Propshaft 정적 SVG
 - Stimulus video_modal_controller: 썸네일 클릭 → iframe 재생
+
+## 갤러리 (Active Storage)
+- GalleryPhoto: title, caption(선택), has_one_attached :image
+- 저장: storage/ (DB는 메타데이터만)
+- thumbnail_for_display: variant(400×300) 시도, 실패 시 원본 폴백
+- variant_processor: development mini_magick, production libvips(기본)
 
 ## 검색
 - GET /board_posts?q=검색어&search_in=title|content|author_name|title_content

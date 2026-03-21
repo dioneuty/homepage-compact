@@ -1,7 +1,9 @@
+# 블로그 글 목록·작성·상세.
 class BlogPostsController < ApplicationController
   def index
     @blog_posts = BlogPost.order(published_at: :desc, created_at: :desc)
 
+    # q + search_in으로 부분 일치 검색(게시판과 동일 패턴).
     if params[:q].present?
       pattern = "%#{BlogPost.sanitize_sql_like(params[:q])}%"
       @blog_posts = case params[:search_in]
@@ -28,6 +30,7 @@ class BlogPostsController < ApplicationController
 
   def create
     @blog_post = BlogPost.new(blog_post_params)
+    # published_at 미입력 시 즉시 공개 시각으로 둠.
     @blog_post.published_at ||= Time.current
 
     if @blog_post.save

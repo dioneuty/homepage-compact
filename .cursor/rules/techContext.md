@@ -6,6 +6,26 @@
 - **에셋**: Propshaft, tailwindcss-rails (Tailwind v4)
 - **JS**: Importmap, Turbo, Stimulus
 
+## 프로젝트 구조 (요약)
+```
+app/
+  controllers/     home, board_posts, board_comments, blog_posts, blog_comments,
+                   youtube_videos, gallery_photos
+  models/          BoardPost, BoardComment, BlogPost, BlogComment,
+                   YoutubeVideo, GalleryPhoto (+ ApplicationRecord)
+  views/           리소스별 디렉터리, layouts/, home/, pwa/ (manifest·service-worker 템플릿)
+  javascript/      application.js, controllers/* (Stimulus — importmap이 자동 로드)
+  assets/          tailwind/application.css → builds/tailwind.css; images/ (정적 SVG 등, Propshaft)
+config/            routes.rb, database.yml, importmap.rb, storage.yml, environments/
+db/                migrate/, schema.rb (Active Storage 테이블 + 도메인 테이블)
+storage/, tmp/storage/   Active Storage 로컬 파일
+test/              Minitest (models, fixtures)
+.github/workflows/ ci.yml (Ruby/JS 검사 등)
+bin/               dev (크로스플랫폼), rails, rails.cmd (Windows)
+```
+- **Stimulus**: `config/importmap.rb`에서 `pin_all_from "app/javascript/controllers"` — `*_controller.js`가 자동 등록( modal, theme, video_modal, hello 등).
+- **PWA**: `app/views/pwa/`에 템플릿 있음. `config/routes.rb`의 PWA 라우트와 `application.html.erb`의 manifest 링크는 주석 처리된 상태(미활성).
+
 ## 개발 실행
 ```powershell
 ruby bin/dev
@@ -22,9 +42,18 @@ ruby bin/dev
 - 라우트: config/routes.rb
 - 레이아웃: app/views/layouts/application.html.erb
 - 홈: app/views/home/index.html.erb
-- Stimulus: app/javascript/controllers/ (modal, theme, video_modal)
+- Stimulus: app/javascript/controllers/ (modal, theme, video_modal, hello — eager load)
 
 ## 유튜브 관련
-- 모델: app/models/youtube_video.rb (extract_video_id, fetch_title_from_youtube, invalid_on_youtube?)
+- 모델: app/models/youtube_video.rb (extract_video_id, fetch_title_from_youtube, invalid_on_youtube?, thumbnail_url / thumbnail_url_hq / thumbnail_fallback_url)
+- 헬퍼: app/helpers/application_helper.rb (`youtube_thumbnail_image_tag`)
+- 정적 플레이스홀더: app/assets/images/youtube_thumbnail_placeholder.svg
 - 뷰: app/views/youtube_videos/
 - Net::HTTP, JSON로 oEmbed API 호출
+
+## 갤러리 (Active Storage)
+- 모델: app/models/gallery_photo.rb (thumbnail_variant, thumbnail_for_display)
+- 뷰: app/views/gallery_photos/ (index, show, new, edit, bulk_new)
+- config/environments/development.rb: variant_processor = :mini_magick (Windows)
+- Dockerfile: libvips (배포용)
+- storage/: 실제 이미지 파일 저장

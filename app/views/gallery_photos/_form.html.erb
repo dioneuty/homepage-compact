@@ -1,0 +1,32 @@
+<%= form_with model: gallery_photo, url: gallery_photo.persisted? ? gallery_photo_path(gallery_photo) : gallery_photos_path, method: gallery_photo.persisted? ? :patch : :post, local: true, class: "space-y-4" do |f| %>
+  <% if gallery_photo.errors.any? %>
+    <div class="p-4 bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-200 rounded-lg">
+      <ul class="list-disc list-inside">
+        <% gallery_photo.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :image, "사진", class: "block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" %>
+    <%= f.file_field :image, accept: "image/jpeg,image/png,image/webp,image/gif", class: "w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-700 text-gray-900 dark:text-white" %>
+    <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">JPEG, PNG, WebP, GIF (최대 10MB). 수정 시 비워두면 기존 이미지가 유지됩니다.</p>
+  </div>
+
+  <div>
+    <%= f.label :title, "제목 (선택)", class: "block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" %>
+    <%= f.text_field :title, placeholder: "비워두면 파일명으로 표시됩니다", class: "w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-700 text-gray-900 dark:text-white" %>
+  </div>
+
+  <div>
+    <%= f.label :caption, "캡션 (선택)", class: "block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" %>
+    <%= f.text_area :caption, rows: 3, placeholder: "사진에 대한 설명", class: "w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-700 text-gray-900 dark:text-white" %>
+  </div>
+
+  <div class="flex gap-2">
+    <%= f.submit gallery_photo.persisted? ? "수정" : "등록", class: "px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition cursor-pointer" %>
+    <%= link_to "취소", gallery_photos_path, class: "px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition text-gray-700 dark:text-gray-300" %>
+  </div>
+<% end %>

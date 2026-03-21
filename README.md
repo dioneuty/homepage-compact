@@ -14,6 +14,8 @@
 
 - **게시판**: 익명 게시글 작성, 댓글, 검색(제목/내용/글쓴이/제목+내용)
 - **블로그**: 익명 글 작성, 댓글
+- **유튜브**: 영상 등록(단일/대량), 썸네일 그리드, 모달 재생, 유효하지 않은 영상 삭제
+- **갤러리**: 사진 업로드(단일/대량), 썸네일 그리드, 상세 페이지, 제목/캡션(선택)
 - **다크/라이트 모드**: 네비게이션 토글로 전환
 - **검색**: 게시판 검색 아이콘 클릭 시 모달
 
@@ -63,6 +65,23 @@ rails tailwindcss:build
 | `/board_posts/new` | 게시글 작성 |
 | `/blog_posts` | 블로그 목록 |
 | `/blog_posts/new` | 블로그 글 작성 |
+| `/youtube_videos` | 유튜브 목록 |
+| `/gallery_photos` | 갤러리 목록 |
+| `/gallery_photos/new` | 사진 추가 |
+| `/gallery_photos/bulk_new` | 사진 대량 등록 |
+
+## 갤러리 (Active Storage)
+
+- **저장**: `storage/` 폴더 (DB에는 메타데이터만)
+- **이미지 처리**: 개발(Windows) mini_magick(ImageMagick), 배포(Docker) libvips
+- **썸네일**: 400×300 variant, 실패 시 원본 폴백
+- **지원 형식**: JPEG, PNG, WebP, GIF (최대 10MB)
+
+### Windows 개발 시 ImageMagick
+
+갤러리 썸네일 variant 사용을 위해 ImageMagick 설치 권장:
+- https://imagemagick.org/script/download.php
+- 설치 시 "Add application directory to your system path" 선택
 
 ## 테스트
 

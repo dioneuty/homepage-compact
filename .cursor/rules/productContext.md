@@ -1,7 +1,7 @@
 # Product Context
 
 ## 목적
-기본 랜딩 페이지에서 게시판·블로그가 있는 웹페이지로 확장.
+기본 랜딩에서 게시판·블로그·유튜브·갤러리까지 콘텐츠 허브로 확장.
 
 ## 해결하는 문제
 - 간단한 콘텐츠 공유 및 커뮤니케이션
@@ -11,13 +11,14 @@
 - 홈(소개 페이지): 서비스 소개, 특징, 게시판/블로그/유튜브 카드 바로가기
 - 게시판: 목록, 상세, 글쓰기, 검색(아이콘 클릭 시 모달)
 - 블로그: 목록, 상세, 글쓰기, 검색(모달)
-- 유튜브: 썸네일 그리드, 클릭 시 모달에서 재생, 단일/대량 등록, 유효하지 않은 영상 삭제
-- 상단 네비게이션(홈, 게시판, 블로그, 유튜브), 테마 토글(다크/라이트)
+- 유튜브: 썸네일 그리드(로드 실패·저해상도 CDN 플레이스홀더 시 순차 폴백, 최종 로컬 SVG), 클릭 시 모달에서 재생, 단일/대량 등록, 유효하지 않은 영상 삭제
+- 갤러리: 사진 업로드(단일/대량), 썸네일 그리드, 클릭 시 상세 페이지
+- 상단 네비게이션(홈, 게시판, 블로그, 유튜브, 갤러리), 테마 토글(다크/라이트)
 
 ## 주요 기능
 - 홈 소개 페이지 (헤더, 서비스 소개, 바로가기 카드)
-- BoardPost, BlogPost CRUD
-- BoardComment, BlogComment
-- YoutubeVideo: video_id, title(YouTube oEmbed 자동 수집), 썸네일 그리드, 모달 재생
+- 게시판·블로그: BoardPost, BlogPost CRUD 및 BoardComment, BlogComment
+- YoutubeVideo: video_id, title(YouTube oEmbed 자동 수집), 썸네일 그리드(`ApplicationHelper#youtube_thumbnail_image_tag`), 모달 재생
+- GalleryPhoto: Active Storage, 썸네일 variant(400×300), 상세 페이지, 제목/캡션(선택)
 - 검색(게시판·블로그): 제목, 제목+내용, 내용, 글쓴이
 - 다크 모드 (localStorage + 시스템 설정)

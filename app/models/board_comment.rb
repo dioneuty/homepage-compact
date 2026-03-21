@@ -1,3 +1,4 @@
+# 자유게시판 게시글에 달리는 댓글
 class BoardComment < ApplicationRecord
   belongs_to :board_post
 

@@ -1,3 +1,4 @@
+# 익명 자유게시판 게시글
 class BoardPost < ApplicationRecord
   has_many :board_comments, dependent: :destroy
 

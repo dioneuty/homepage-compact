@@ -11,7 +11,11 @@
 - [x] Tailwind @source (ERB/JS 스캔)
 - [x] 유튜브 관리: YoutubeVideo 모델, CRUD, 단일/대량 등록
 - [x] 유튜브: YouTube oEmbed로 제목 자동 수집, 썸네일 그리드, 모달 재생
+- [x] 유튜브 썸네일: CDN 순차 폴백 + 저해상 플레이스홀더 감지 + 로컬 SVG 기본 이미지 (`youtube_thumbnail_image_tag`)
 - [x] 유효하지 않은 영상 자동 삭제 (cleanup_invalid, 404 기준)
+- [x] 갤러리: GalleryPhoto, Active Storage, 썸네일 그리드, 상세 페이지
+- [x] 갤러리: 단일/대량 업로드, 제목/캡션(선택), variant(개발 mini_magick, 배포 libvips)
+- [x] bin/rails.cmd (Windows 실행 호환)
 
 ## 미구현
 - [ ] 게시글/댓글 수정·삭제
@@ -19,3 +23,6 @@
 
 ## 알려진 이슈
 - 없음
+
+## 저장소와 문서 동기화
+- 워킹트리에 갤러리·유튜브 썸네일 폴백·메모리뱅크 등 변경이 있을 수 있음. 최신 기능은 로컬 워킹트리·이 `progress`를 기준으로 할 것.

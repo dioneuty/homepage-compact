@@ -11,6 +11,9 @@ module HomeCompact
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 8.1
 
+    # Active Storage variant: 기본 libvips 사용. Dockerfile에 libvips 포함됨.
+    # Windows 개발 시 libvips 미설치면 GalleryPhoto#thumbnail_for_display가 원본으로 폴백.
+
     # Please, add to the `ignore` list any other `lib` subdirectories that do
     # not contain `.rb` files, or that should not be reloaded or eager loaded.
     # Common ones are `templates`, `generators`, or `middleware`, for example.

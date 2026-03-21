@@ -1,13 +1,17 @@
 # Active Context
 
 ## 현재 상태
-- 홈, 게시판, 블로그, 유튜브 관리 페이지 구현 완료
+- 홈, 게시판, 블로그, 유튜브, 갤러리 페이지 구현 완료
 - bin/dev Windows 호환 (Ruby 스크립트로 변환)
+- bin/rails.cmd: Windows에서 rails 실행 시 "열기" 대화상자 방지
 
 ## 최근 변경
-- 유튜브 관리: 단일/대량 등록, YouTube oEmbed로 제목 자동 수집, 썸네일 그리드, 모달 재생
-- 유효하지 않은 영상 자동 삭제: oEmbed 404 응답 시 DB에서 삭제 (cleanup_invalid)
-- 제목 미존재 시 index 로드 시 자동 보완
+- 유튜브 썸네일: `img.youtube.com` 순차 시도(maxres → hq → default) + 약 120×90 CDN 플레이스홀더 감지(`onload`) + 최종 `app/assets/images/youtube_thumbnail_placeholder.svg`; 뷰는 `youtube_thumbnail_image_tag`
+- 메모리뱅크: `techContext`에 디렉터리·Stimulus·PWA(비활성)·CI 위치 요약, `systemPatterns`에 라우트 패턴, `projectbrief`/`productContext` 개요 정합
+- 갤러리: GalleryPhoto 모델, Active Storage, 썸네일 그리드, 상세 페이지, 단일/대량 업로드
+- 갤러리 variant: 개발(Windows) mini_magick, 배포(Docker) libvips
+- thumbnail_for_display: variant 실패 시 원본 폴백
+- 유튜브 관리: 단일/대량 등록, 모달 재생, cleanup_invalid
 
 ## 다음 고려사항
 - 페이지네이션 (kaminari/pagy)

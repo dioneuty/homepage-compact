@@ -26,4 +26,11 @@ Rails.application.routes.draw do
       post :cleanup_invalid
     end
   end
+
+  resources :gallery_photos do
+    collection do
+      get :bulk_new
+      post :bulk_create
+    end
+  end
 end

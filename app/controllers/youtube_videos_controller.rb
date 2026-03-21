@@ -1,8 +1,10 @@
 # frozen_string_literal: true
 
+# YouTube 영상 목록·단건/일괄 등록·수정·삭제 및 무효 영상 정리.
 class YoutubeVideosController < ApplicationController
   def index
     @youtube_videos = YoutubeVideo.order(created_at: :desc)
+    # 제목이 비어 있으면 YouTube에서 제목을 가져와 저장(목록 표시용).
     @youtube_videos.each do |video|
       next if video.title.present?
       title = YoutubeVideo.fetch_title_from_youtube(video.video_id)
@@ -67,11 +69,13 @@ class YoutubeVideosController < ApplicationController
 
   def bulk_create
     raw_input = params[:youtube_video][:youtube_urls].to_s.strip
+    # 줄바꿈·쉼표로 구분된 URL/ID 목록을 한 줄씩 파싱.
     lines = raw_input.split(/[\n,]+/).map(&:strip).reject(&:blank?)
 
     valid_extractions = lines.filter_map { |line| YoutubeVideo.extract_video_id(line) }
     video_ids = valid_extractions.uniq
     existing_ids = YoutubeVideo.where(video_id: video_ids).pluck(:video_id)
+    # DB에 없는 video_id만 신규 생성(나머지는 플래시로 집계).
     new_ids = video_ids - existing_ids
 
     new_ids.each do |video_id|
@@ -93,6 +97,7 @@ class YoutubeVideosController < ApplicationController
     redirect_to youtube_videos_path, notice: notices.join(" ")
   end
 
+  # YouTube에서 더 이상 유효하지 않은 영상 레코드를 일괄 삭제.
   def cleanup_invalid
     deleted = 0
     YoutubeVideo.find_each do |video|

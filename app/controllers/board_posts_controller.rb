@@ -1,7 +1,9 @@
+# 게시판 글 목록·작성·상세.
 class BoardPostsController < ApplicationController
   def index
     @board_posts = BoardPost.order(created_at: :desc)
 
+    # q + search_in(제목·본문·작성자 등)으로 부분 일치 검색.
     if params[:q].present?
       pattern = "%#{BoardPost.sanitize_sql_like(params[:q])}%"
       @board_posts = case params[:search_in]

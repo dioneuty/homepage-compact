@@ -1,3 +1,4 @@
+// 테마(다크/라이트): <html>의 dark 클래스와 localStorage "theme"
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
