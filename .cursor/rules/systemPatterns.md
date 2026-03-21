@@ -50,10 +50,16 @@ Home (소개 + 랜딩) → BoardPosts / BlogPosts / YoutubeVideos / GalleryPhoto
 - html.dark 클래스 + localStorage
 - head 인라인 스크립트로 초기 로드 시 깜빡임 방지
 
+## 홈페이지 설정(레이아웃)
+- 레이아웃 래퍼 `data-controller="modal site-settings"`: 네비 톱니 → `modal#open`, `layouts/_site_settings_modal`
+- Stimulus `site_settings_controller`: `localStorage` `siteSettings` JSON, 너비 프리셋(rem) → `--site-max-width`, 글꼴 → `--site-font-family`, 웹폰트 시 `<link data-site-font-link>` 주입(Google Fonts / jsDelivr Pretendard)
+- `.site-layout-inner`: 네비 내부·`<main>` 공통 max-width. `application.css`에서 `body { font-family: var(--site-font-family, …) }`
+
 ## Tailwind
 - @source로 app/views/**/*.erb, app/javascript/**/*.js 스캔
 - class 기반 다크 모드: @custom-variant dark
 
 ## CI·코드 스타일
 - nested `only:` 배열은 RuboCop Omakase: `only: [ :create ]` (공백 포함)
-- 원격 CI는 Linux; `bin/*` Ruby 스크립트 shebang이 `ruby.exe`면 실행 실패(exit 126) 가능
+- 원격 CI는 Linux; `bin/*` shebang `ruby.exe`면 실패(exit 126), 실행 비트 없으면 `Permission denied`(126) — 워크플로에 `chmod +x bin/*`, 저장소에 `git update-index --chmod=+x`
+- Dependabot PR만 `bundle` exit 16 등으로 깨지면 `Gemfile.lock`을 로컬에서 `bundle update`로 맞춘 뒤 머지하는 패턴이 안전

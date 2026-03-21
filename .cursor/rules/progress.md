@@ -19,6 +19,10 @@
 - [x] GitHub Actions용 `bin/` shebang 정리 (`ruby`, Ubuntu 러너 호환)
 - [x] CI RuboCop: `config/routes.rb` 배열 리터럴 공백 Omakase 준수
 - [x] 앱 소스 한국어 주석(모델·컨트롤러·헬퍼·Stimulus, 비명확·도메인 위주)
+- [x] CI: Checkout 후 `chmod +x bin/*`, `bundler-audit` 통과용 `action_text-trix` 등 젬 정합성
+- [x] 시스템 테스트: `test/application_system_test_case.rb`, `test/system/home_test.rb`
+- [x] 홈페이지 설정 모달: 콘텐츠 너비·글꼴, localStorage, head 부트 스크립트
+- [x] `solid_queue` 등 젬 마이너 업데이트 시 `Gemfile.lock` 정리; `.gitignore`에 `/vendor/bundle`
 
 ## 미구현
 - [ ] 게시글/댓글 수정·삭제
@@ -26,6 +30,7 @@
 
 ## 알려진 이슈
 - GitHub Actions 요약에 `actions/cache` 등 Node 20 deprecation 경고가 보일 수 있음(필요 시 액션 메이저 버전 업그레이드로 완화)
+- Dependabot이 연 `Bump …` PR이 CI에서만 실패하면, 브랜치의 `Gemfile.lock`이 불완전할 수 있음 → 로컬 `bundle update <gem>` 후 푸시하거나 PR 닫고 수동 반영
 
 ## 저장소와 문서 동기화
 - 워킹트리에 갤러리·유튜브 썸네일 폴백·메모리뱅크 등 변경이 있을 수 있음. 최신 기능은 로컬 워킹트리·이 `progress`를 기준으로 할 것.

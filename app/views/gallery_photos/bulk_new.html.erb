@@ -1,4 +1,4 @@
-<div class="max-w-2xl mx-auto">
+<div class="w-full">
   <h1 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">사진 대량 등록</h1>
 
   <%= form_with url: bulk_create_gallery_photos_path, method: :post, local: true, html: { multipart: true }, class: "space-y-4" do |f| %>

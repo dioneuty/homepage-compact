@@ -6,13 +6,13 @@
 - bin/rails.cmd: Windows에서 rails 실행 시 "열기" 대화상자 방지
 
 ## 최근 변경
-- GitHub Actions: `bin/brakeman`, `bin/rubocop`, `bin/rails` 등 shebang을 `#!/usr/bin/env ruby`로 통일(Windows 전용 `ruby.exe`는 Ubuntu 러너에서 exit 126 유발). `config/routes.rb`는 Omakase `only: [ :create ]` 스타일로 RuboCop 통과
+- 홈페이지 설정: 네비 톱니바퀴 → `modal` + `site_settings` Stimulus, `localStorage` 키 `siteSettings`(layoutWidth, fontFamily). CSS 변수 `--site-max-width`, `--site-font-family` + `.site-layout-inner`(네비·메인). head 인라인 스크립트로 초기 적용. 부분 템플릿 `layouts/_site_settings_modal`
+- GitHub Actions: Checkout 후 `chmod +x bin/*`; `bin/*` shebang `#!/usr/bin/env ruby`; `git update-index --chmod=+x`로 저장소에 실행 비트 유지. `scan_ruby`는 Brakeman + `bundler-audit`(예: `action_text-trix` ≥ 2.1.17)
+- CI 테스트: `test/application_system_test_case.rb`, `test/system/home_test.rb`(홈 랜딩 스모크). Dependabot PR은 락파일만 어긋나면 `bundle` exit 16 가능 → 로컬 `bundle update <gem>` 후 머지 권장
+- `solid_queue` 1.4.x 등 젬 업데이트 시 `Gemfile.lock` 정합성 유지. `.gitignore`에 `/vendor/bundle`(로컬 deployment 설치 경로)
 - 유튜브 썸네일: `img.youtube.com` 순차 시도(maxres → hq → default) + 약 120×90 CDN 플레이스홀더 감지(`onload`) + 최종 `app/assets/images/youtube_thumbnail_placeholder.svg`; 뷰는 `youtube_thumbnail_image_tag`
 - 소스 주석: `app/models`, `controllers`, `application_helper`, Stimulus 컨트롤러에 한국어 요약 주석(병렬 에이전트·디렉터리 분할)
-- 메모리뱅크: `techContext`에 디렉터리·Stimulus·PWA(비활성)·CI 위치 요약, `systemPatterns`에 라우트 패턴, `projectbrief`/`productContext` 개요 정합
-- 갤러리: GalleryPhoto 모델, Active Storage, 썸네일 그리드, 상세 페이지, 단일/대량 업로드
-- 갤러리 variant: 개발(Windows) mini_magick, 배포(Docker) libvips
-- thumbnail_for_display: variant 실패 시 원본 폴백
+- 갤러리: GalleryPhoto, Active Storage, 썸네일 그리드, 단일/대량 업로드; variant 개발 mini_magick·배포 libvips
 - 유튜브 관리: 단일/대량 등록, 모달 재생, cleanup_invalid
 
 ## 다음 고려사항

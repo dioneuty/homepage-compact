@@ -4,3 +4,25 @@
 @source "../../javascript/**/*.js";
 
 @custom-variant dark (&:where(.dark, .dark *));
+
+/* 홈페이지 설정: 너비(site_settings_controller + head 인라인 스크립트) */
+.site-layout-inner {
+  width: 100%;
+  max-width: var(--site-max-width, 80rem);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+body {
+  font-family: var(
+    --site-font-family,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    sans-serif
+  );
+}

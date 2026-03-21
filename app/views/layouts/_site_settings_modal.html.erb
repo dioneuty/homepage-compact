@@ -1,0 +1,38 @@
+<div data-modal-target="container" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+  <div data-modal-target="overlay" data-action="click->modal#closeOnOverlayClick" class="absolute inset-0 bg-black/50"></div>
+  <div data-modal-target="dialog" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="site-settings-modal-title" class="relative z-10 w-full max-w-sm rounded-xl bg-white dark:bg-gray-800 shadow-xl border border-gray-200 dark:border-gray-600 overflow-hidden">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-600">
+      <h2 id="site-settings-modal-title" class="text-lg font-semibold text-gray-900 dark:text-white">홈페이지 설정</h2>
+      <button type="button" data-action="click->modal#close" class="p-2 rounded-full text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 transition" aria-label="닫기">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="p-6 space-y-5">
+      <div>
+        <label for="site-settings-width" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">콘텐츠 너비</label>
+        <select id="site-settings-width" data-site-settings-target="widthSelect" data-action="change->site-settings#onWidthChange" class="w-full h-11 border border-gray-300 dark:border-gray-600 rounded-lg px-4 py-2.5 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition">
+          <option value="narrow">좁게 (약 48rem)</option>
+          <option value="medium">보통 (약 64rem)</option>
+          <option value="wide">넓게 (약 80rem)</option>
+          <option value="full">전체 너비</option>
+        </select>
+      </div>
+      <div>
+        <label for="site-settings-font" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">글꼴</label>
+        <select id="site-settings-font" data-site-settings-target="fontSelect" data-action="change->site-settings#onFontChange" class="w-full h-11 border border-gray-300 dark:border-gray-600 rounded-lg px-4 py-2.5 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition">
+          <option value="system">시스템 기본</option>
+          <option value="noto_sans_kr">Noto Sans KR</option>
+          <option value="pretendard">Pretendard</option>
+        </select>
+      </div>
+      <p class="text-xs text-gray-500 dark:text-gray-400">설정은 이 브라우저에만 저장됩니다.</p>
+      <div class="flex justify-end">
+        <button type="button" data-action="click->modal#close" class="h-11 px-5 inline-flex items-center justify-center bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-medium">
+          닫기
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

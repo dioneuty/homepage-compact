@@ -13,6 +13,7 @@ Home Compact는 홈 랜딩, 게시판, 블로그, 유튜브 큐레이션, 이미
 - Rails 8.1, SQLite3, Turbo/Stimulus
 - tailwindcss-rails (Tailwind v4)
 - Propshaft (에셋 파이프라인)
+- GitHub: Actions(CI), Dependabot(의존성·액션 주간 PR, 선택)
 
 ## 범위
 - 홈 소개 페이지 (서비스 소개, 바로가기 카드)
