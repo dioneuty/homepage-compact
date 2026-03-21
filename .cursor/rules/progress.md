@@ -16,13 +16,16 @@
 - [x] 갤러리: GalleryPhoto, Active Storage, 썸네일 그리드, 상세 페이지
 - [x] 갤러리: 단일/대량 업로드, 제목/캡션(선택), variant(개발 mini_magick, 배포 libvips)
 - [x] bin/rails.cmd (Windows 실행 호환)
+- [x] GitHub Actions용 `bin/` shebang 정리 (`ruby`, Ubuntu 러너 호환)
+- [x] CI RuboCop: `config/routes.rb` 배열 리터럴 공백 Omakase 준수
+- [x] 앱 소스 한국어 주석(모델·컨트롤러·헬퍼·Stimulus, 비명확·도메인 위주)
 
 ## 미구현
 - [ ] 게시글/댓글 수정·삭제
 - [ ] 페이지네이션
 
 ## 알려진 이슈
-- 없음
+- GitHub Actions 요약에 `actions/cache` 등 Node 20 deprecation 경고가 보일 수 있음(필요 시 액션 메이저 버전 업그레이드로 완화)
 
 ## 저장소와 문서 동기화
 - 워킹트리에 갤러리·유튜브 썸네일 폴백·메모리뱅크 등 변경이 있을 수 있음. 최신 기능은 로컬 워킹트리·이 `progress`를 기준으로 할 것.

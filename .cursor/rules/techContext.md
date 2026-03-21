@@ -20,8 +20,8 @@ config/            routes.rb, database.yml, importmap.rb, storage.yml, environme
 db/                migrate/, schema.rb (Active Storage 테이블 + 도메인 테이블)
 storage/, tmp/storage/   Active Storage 로컬 파일
 test/              Minitest (models, fixtures)
-.github/workflows/ ci.yml (Ruby/JS 검사 등)
-bin/               dev (크로스플랫폼), rails, rails.cmd (Windows)
+.github/workflows/ ci.yml (scan_ruby, scan_js, lint, test, system-test)
+bin/               dev, rails, rubocop, brakeman, bundler-audit 등 — shebang은 `#!/usr/bin/env ruby`(Linux CI·GitHub Actions 호환). Windows에서 `rails` 더블클릭 시에는 `rails.cmd` 사용
 ```
 - **Stimulus**: `config/importmap.rb`에서 `pin_all_from "app/javascript/controllers"` — `*_controller.js`가 자동 등록( modal, theme, video_modal, hello 등).
 - **PWA**: `app/views/pwa/`에 템플릿 있음. `config/routes.rb`의 PWA 라우트와 `application.html.erb`의 manifest 링크는 주석 처리된 상태(미활성).
@@ -50,6 +50,11 @@ ruby bin/dev
 - 정적 플레이스홀더: app/assets/images/youtube_thumbnail_placeholder.svg
 - 뷰: app/views/youtube_videos/
 - Net::HTTP, JSON로 oEmbed API 호출
+
+## CI (GitHub Actions)
+- [.github/workflows/ci.yml](.github/workflows/ci.yml): Brakeman, bundler-audit, `bin/importmap audit`, RuboCop(`-f github`), `bin/rails db:test:prepare test`, 시스템 테스트 + 실패 시 스크린샷 아티팩트
+- Checkout 직후 `chmod +x bin/*` 단계: Windows에서 커밋한 저장소는 `bin/` 실행 비트가 없어 Ubuntu에서 `Permission denied`(exit 126) 날 수 있음. 저장소에는 `git update-index --chmod=+x bin/...`로 모드 기록 권장
+- `actions/cache@v4` / `actions/upload-artifact@v4` 사용 시 저장소에 Node 20 deprecation 경고가 뜰 수 있음(동작과 별개로 액션 버전 업 시 완화 가능)
 
 ## 갤러리 (Active Storage)
 - 모델: app/models/gallery_photo.rb (thumbnail_variant, thumbnail_for_display)

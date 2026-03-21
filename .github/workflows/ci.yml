@@ -13,6 +13,10 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v6
 
+      # Windows에서 clone/커밋 시 실행 비트가 빠지면 Ubuntu에서 bin/* 호출이 126(Permission denied)
+      - name: Make bin scripts executable
+        run: chmod +x bin/*
+
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
@@ -31,6 +35,9 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v6
 
+      - name: Make bin scripts executable
+        run: chmod +x bin/*
+
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
@@ -46,6 +53,9 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
+
+      - name: Make bin scripts executable
+        run: chmod +x bin/*
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
@@ -78,6 +88,9 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v6
 
+      - name: Make bin scripts executable
+        run: chmod +x bin/*
+
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
@@ -102,6 +115,9 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
+
+      - name: Make bin scripts executable
+        run: chmod +x bin/*
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
