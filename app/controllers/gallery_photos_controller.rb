@@ -31,6 +31,7 @@ class GalleryPhotosController < ApplicationController
   def update
     @gallery_photo = GalleryPhoto.find(params[:id])
     params_to_update = gallery_photo_params
+    # 새 파일을 안 올리면 :image 키만 비어 있음 → 키 제거로 기존 첨부 유지(빈 파일로 덮어쓰지 않음)
     params_to_update.delete(:image) if params_to_update[:image].blank?
 
     if @gallery_photo.update(params_to_update)

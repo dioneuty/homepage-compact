@@ -25,7 +25,7 @@ test/              Minitest: models·fixtures, `application_system_test_case.rb`
 .github/           workflows/ci.yml; dependabot.yml (Bundler·GitHub Actions 주간 업데이트 PR)
 bin/               dev, rails, rubocop, brakeman, bundler-audit 등 — shebang은 `#!/usr/bin/env ruby`(Linux CI·GitHub Actions 호환). Windows에서 `rails` 더블클릭 시에는 `rails.cmd` 사용
 ```
-- **Stimulus**: `config/importmap.rb`에서 `pin_all_from "app/javascript/controllers"` — `eagerLoadControllersFrom`으로 `*_controller.js`만 등록(hello, modal, site_settings, theme, video_modal).
+- **Stimulus**: `config/importmap.rb`에서 `pin_all_from "app/javascript/controllers"` — `eagerLoadControllersFrom`으로 `*_controller.js`만 등록(modal, site_settings, theme, video_modal).
 - **PWA**: `app/views/pwa/`에 템플릿 있음. `config/routes.rb`의 PWA 라우트와 `application.html.erb`의 manifest 링크는 주석 처리된 상태(미활성).
 
 ## 개발 실행
@@ -44,7 +44,7 @@ ruby bin/dev
 - 라우트: config/routes.rb
 - 레이아웃: app/views/layouts/application.html.erb
 - 홈: app/views/home/index.html.erb
-- Stimulus: app/javascript/controllers/ (modal, theme, video_modal, site_settings, hello 등 — eager load)
+- Stimulus: app/javascript/controllers/ (modal, theme, video_modal, site_settings 등 — eager load)
 
 ## 코인 시세
 - `app/services/coin_gecko_prices.rb`: CoinGecko `coins/markets` 단일 호출, `Rails.cache` 약 5분, 429 시 2초 후 1회 재시도·`markets_last_good` stale 폴백(24h)
