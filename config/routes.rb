@@ -12,11 +12,11 @@ Rails.application.routes.draw do
   root "home#index"
 
   resources :board_posts do
-    resources :board_comments, only: [:create]
+    resources :board_comments, only: [ :create ]
   end
 
   resources :blog_posts do
-    resources :blog_comments, only: [:create]
+    resources :blog_comments, only: [ :create ]
   end
 
   resources :youtube_videos, except: :show do
