@@ -19,6 +19,7 @@
 - **다크/라이트 모드**: 네비게이션 토글로 전환
 - **홈페이지 설정**: 네비 톱니바퀴 → 모달에서 콘텐츠 너비·글꼴 선택 (값은 브라우저 `localStorage`에만 저장)
 - **검색**: 게시판 검색 아이콘 클릭 시 모달
+- **코인 시세**: CoinGecko `coins/markets` **한 번의 요청**으로 KRW·24h 변동·7일 스파크라인(SVG). 서버 `Rails.cache` 약 5분, 429 시 재시도·마지막 성공 결과(stale) 폴백. 목록은 [`app/services/coin_gecko_prices.rb`](app/services/coin_gecko_prices.rb) 의 `COINS`
 
 ## 시작하기
 
@@ -70,6 +71,7 @@ rails tailwindcss:build
 | `/gallery_photos` | 갤러리 목록 |
 | `/gallery_photos/new` | 사진 추가 |
 | `/gallery_photos/bulk_new` | 사진 대량 등록 |
+| `/coin_prices` | 코인 시세 |
 
 ## 갤러리 (Active Storage)
 

@@ -2,7 +2,7 @@
 
 ## 아키텍처
 ```
-Home (소개 + 랜딩) → BoardPosts / BlogPosts / YoutubeVideos / GalleryPhotos
+Home (소개 + 랜딩) → BoardPosts / BlogPosts / YoutubeVideos / GalleryPhotos / CoinPrices
                         ↓
                    Comments (nested)     썸네일 그리드 → 모달/상세
 ```
@@ -21,11 +21,17 @@ Home (소개 + 랜딩) → BoardPosts / BlogPosts / YoutubeVideos / GalleryPhoto
 - BlogCommentsController: create
 - YoutubeVideosController: index, new, create, edit, update, destroy, bulk_new, bulk_create, cleanup_invalid
 - GalleryPhotosController: index, show, new, create, edit, update, destroy, bulk_new, bulk_create
+- CoinPricesController: index (읽기 전용, 외부 API)
+
+## 코인 시세
+- `CoinGeckoPrices.fetch_rows`: `Net::HTTP` → `/api/v3/coins/markets`(한 요청), `Rails.cache` 키 `coin_gecko/markets_sparkline_v1`, 예외 시 `[]`
+- 뷰: `coin_prices/index`, 네비·홈 카드 링크
 
 ## 라우트 패턴
 - `resources :youtube_videos, except: :show` — 상세 URL 없음. `collection`: `bulk_new`, `bulk_create`, `cleanup_invalid`
 - `resources :gallery_photos` — REST 전부. `collection`: `bulk_new`, `bulk_create`
 - 헬스: `GET /up` (Rails health check)
+- `get "coin_prices"` → `coin_prices#index`, `as: :coin_prices`
 
 ## 유튜브
 - URL에서 video_id 추출: youtube.com/watch?v=, youtu.be/, embed/

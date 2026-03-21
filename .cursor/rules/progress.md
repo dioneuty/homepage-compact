@@ -22,6 +22,7 @@
 - [x] CI: Checkout 후 `chmod +x bin/*`, `bundler-audit` 통과용 `action_text-trix` 등 젬 정합성
 - [x] 시스템 테스트: `test/application_system_test_case.rb`, `test/system/home_test.rb`
 - [x] 홈페이지 설정 모달: 콘텐츠 너비·글꼴, localStorage, head 부트 스크립트
+- [x] 코인 시세: CoinGecko, `CoinGeckoPrices`, `/coin_prices`, 테스트·README
 - [x] `solid_queue` 등 젬 마이너 업데이트 시 `Gemfile.lock` 정리; `.gitignore`에 `/vendor/bundle`
 
 ## 미구현
@@ -33,4 +34,5 @@
 - Dependabot이 연 `Bump …` PR이 CI에서만 실패하면, 브랜치의 `Gemfile.lock`이 불완전할 수 있음 → 로컬 `bundle update <gem>` 후 푸시하거나 PR 닫고 수동 반영
 
 ## 저장소와 문서 동기화
-- 워킹트리에 갤러리·유튜브 썸네일 폴백·메모리뱅크 등 변경이 있을 수 있음. 최신 기능은 로컬 워킹트리·이 `progress`를 기준으로 할 것.
+- 2025-03-21: Memory Bank 전 파일 리뷰 후 `techContext`(Stimulus 목록 보강)·`activeContext`·본 `progress` 반영.
+- 이후 큰 기능 추가 시 `progress`·`activeContext`를 함께 갱신할 것.

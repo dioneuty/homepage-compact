@@ -11,6 +11,8 @@ Rails.application.routes.draw do
 
   root "home#index"
 
+  get "coin_prices", to: "coin_prices#index", as: :coin_prices
+
   resources :board_posts do
     resources :board_comments, only: [ :create ]
   end

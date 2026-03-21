@@ -1,0 +1,54 @@
+<% content_for :title, "코인 시세 — Home Compact" %>
+
+<div class="w-full">
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+    <div>
+      <h1 class="text-2xl font-bold text-gray-900 dark:text-white">코인 시세</h1>
+      <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">CoinGecko 기준 · API 1회/캐시 주기(약 5분) · 7일 추세는 스파크라인</p>
+    </div>
+  </div>
+
+  <% if @from_stale_cache %>
+    <div class="rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-900/20 px-4 py-3 text-blue-900 dark:text-blue-100 text-sm mb-4">
+      API 요청 한도로 최신 데이터를 가져오지 못해, 이전에 저장된 시세를 표시합니다. 잠시 후 새로고침해 보세요.
+    </div>
+  <% end %>
+
+  <% if @fetch_failed %>
+    <div class="rounded-xl border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/20 px-4 py-3 text-amber-900 dark:text-amber-100 text-sm">
+      시세를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요. (API 제한 또는 네트워크 오류일 수 있습니다.)
+    </div>
+  <% else %>
+    <div class="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 shadow-sm">
+      <table class="min-w-full text-left text-sm">
+        <thead>
+          <tr class="border-b border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-900/50">
+            <th scope="col" class="px-4 py-3 font-semibold text-gray-900 dark:text-white">코인</th>
+            <th scope="col" class="px-4 py-3 font-semibold text-gray-900 dark:text-white text-right">KRW</th>
+            <th scope="col" class="px-4 py-3 font-semibold text-gray-900 dark:text-white text-right">24h</th>
+            <th scope="col" class="px-4 py-3 font-semibold text-gray-900 dark:text-white text-right w-36">7일 추세</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200 dark:divide-gray-600">
+          <% @rows.each do |row| %>
+            <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50">
+              <td class="px-4 py-3">
+                <span class="font-medium text-gray-900 dark:text-white"><%= row[:name] %></span>
+                <span class="text-gray-500 dark:text-gray-400 ml-1">(<%= row[:symbol] %>)</span>
+              </td>
+              <td class="px-4 py-3 text-right tabular-nums text-gray-900 dark:text-white">
+                <%= row[:krw].present? ? "₩#{number_with_delimiter(row[:krw].to_f.round)}" : "—" %>
+              </td>
+              <td class="px-4 py-3 text-right tabular-nums">
+                <%= coin_change_cell(row[:krw_24h_change]) %>
+              </td>
+              <td class="px-4 py-3 text-right align-middle">
+                <%= coin_sparkline_tag(row[:sparkline]) %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+</div>
