@@ -53,3 +53,7 @@ Home (소개 + 랜딩) → BoardPosts / BlogPosts / YoutubeVideos / GalleryPhoto
 ## Tailwind
 - @source로 app/views/**/*.erb, app/javascript/**/*.js 스캔
 - class 기반 다크 모드: @custom-variant dark
+
+## CI·코드 스타일
+- nested `only:` 배열은 RuboCop Omakase: `only: [ :create ]` (공백 포함)
+- 원격 CI는 Linux; `bin/*` Ruby 스크립트 shebang이 `ruby.exe`면 실행 실패(exit 126) 가능
